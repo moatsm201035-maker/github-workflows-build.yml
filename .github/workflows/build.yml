@@ -1,1 +1,14 @@
 
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: Expand-Archive SuperPrintDICOM.zip -DestinationPath app
+      - run: dotnet build app/src/SuperPrintDICOM.csproj -c Release -p:Platform=x86
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SuperPrintDICOM-exe
+          path: app/src/bin/x86/Release/net472/
